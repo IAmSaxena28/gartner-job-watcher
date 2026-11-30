@@ -88,7 +88,7 @@
     "113247": {
       "decision": "skip:title",
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-29",
+      "last_seen": "2026-11-30",
       "title": "Manager, Dashboards & Reporting, Financial and Future Planning"
     },
     "113264": {
@@ -318,6 +318,12 @@
       "first_seen": "2026-11-19",
       "last_seen": "2026-11-30",
       "title": "Account Executive, LE EU"
+    },
+    "115736": {
+      "decision": "skip:title",
+      "first_seen": "2026-11-30",
+      "last_seen": "2026-11-30",
+      "title": "Sr Compliance Specialist"
     },
     "115761": {
       "decision": "skip:title",
