@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -481,11 +481,23 @@
       "last_seen": "2026-12-02",
       "title": "Business Development Executive"
     },
+    "90412": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02",
+      "title": "Business Development Executive"
+    },
     "91228": {
       "decision": "skip:title",
       "first_seen": "2026-11-23",
       "last_seen": "2026-11-29",
       "title": "Enterprise Account Executive"
+    },
+    "94260": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-02",
+      "last_seen": "2026-12-02",
+      "title": "Account Executive"
     }
   },
   "last_heartbeat": "2026-12-02"
