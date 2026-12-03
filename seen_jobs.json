@@ -130,7 +130,7 @@
     "113581": {
       "decision": "skip:title",
       "first_seen": "2026-11-17",
-      "last_seen": "2026-11-17",
+      "last_seen": "2026-12-03",
       "title": "Sr Test Engineer - Salesforce CRM"
     },
     "113768": {
@@ -378,6 +378,12 @@
       "first_seen": "2026-11-23",
       "last_seen": "2026-12-03",
       "title": "Research and Data Engagement Lead"
+    },
+    "116000": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-03",
+      "last_seen": "2026-12-03",
+      "title": "Lead Software Engineer"
     },
     "116004": {
       "decision": "skip:title",
