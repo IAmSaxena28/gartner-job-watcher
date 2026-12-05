@@ -397,6 +397,12 @@
       "last_seen": "2026-12-03",
       "title": "Senior Account Executive"
     },
+    "116042": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "title": "Client Success Operations Planner"
+    },
     "116082": {
       "decision": "stretch",
       "first_seen": "2026-12-01",
@@ -456,6 +462,12 @@
       "first_seen": "2026-11-22",
       "last_seen": "2026-11-25",
       "title": "Business Analyst"
+    },
+    "116137": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05",
+      "title": "Client Success Operations Manager"
     },
     "116151": {
       "decision": "skip:title",
