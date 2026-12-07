@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -28,7 +28,7 @@
     "109527": {
       "decision": "skip:title",
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-07",
       "title": "Account Executive, LE HT"
     },
     "109749": {
