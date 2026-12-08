@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -132,6 +132,12 @@
       "first_seen": "2026-11-17",
       "last_seen": "2026-12-08",
       "title": "Sr Test Engineer - Salesforce CRM"
+    },
+    "113634": {
+      "decision": "stretch",
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "title": "Automation Test Engineer (2-4 years in Playwright & Javascript/Typescript)"
     },
     "113768": {
       "decision": "skip:title",
