@@ -4,7 +4,7 @@
     "100813": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Business Development Executive, HT"
     },
     "104014": {
@@ -16,19 +16,19 @@
     "104460": {
       "decision": "skip:experience(4+ yrs)",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Systems Engineer (Mac Environment)"
     },
     "108169": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Account Executive, LE EU"
     },
     "109527": {
       "decision": "skip:title",
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Account Executive, LE HT"
     },
     "109749": {
@@ -58,7 +58,7 @@
     "112620": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Lead Data Scientist (Agentic AI, RAG, GenAI/LLM, Classical ML)"
     },
     "112692": {
@@ -88,7 +88,7 @@
     "113247": {
       "decision": "skip:title",
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Manager, Dashboards & Reporting, Financial and Future Planning"
     },
     "113258": {
@@ -106,13 +106,13 @@
     "113314": {
       "decision": "skip:title",
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Lead Software Engineer- Gen AI, NLP, ML"
     },
     "113370": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Director - QA + ppl management"
     },
     "113544": {
@@ -130,19 +130,19 @@
     "113581": {
       "decision": "skip:title",
       "first_seen": "2026-11-17",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Sr Test Engineer - Salesforce CRM"
     },
     "113634": {
       "decision": "stretch",
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Automation Test Engineer (2-4 years in Playwright & Javascript/Typescript)"
     },
     "113768": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Contracts Support Assistant"
     },
     "113852": {
@@ -178,13 +178,13 @@
     "114015": {
       "decision": "skip:title",
       "first_seen": "2026-11-18",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Program Manager- HR Employee Experience"
     },
     "114312": {
       "decision": "stretch",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Automation Test Engineer (2-4 yrs exp in Selenium & Playwright)"
     },
     "114333": {
@@ -196,7 +196,7 @@
     "114337": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Sr Principal, Analyst (Semiconductor Memory – NAND Flash/DRAM)"
     },
     "114655": {
@@ -208,7 +208,7 @@
     "114762": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Principal Analyst (Physical AI Semiconductors, IOT, Market Intelligence, Forecast/ Market Sizing models)"
     },
     "114766": {
@@ -250,7 +250,7 @@
     "115160": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Lead Security Engineer (Privileged Access Management )"
     },
     "115213": {
@@ -286,7 +286,7 @@
     "115434": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Licensing Analyst"
     },
     "115470": {
@@ -316,7 +316,7 @@
     "115512": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Data Analytics Lead - Power Platform & Copilot Solutions Architect"
     },
     "115688": {
@@ -352,13 +352,13 @@
     "115801": {
       "decision": "skip:title",
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Database Marketing Manager"
     },
     "115804": {
       "decision": "match",
       "first_seen": "2026-11-19",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Assoc Svcs Business Analyst- Content Review"
     },
     "115822": {
@@ -388,19 +388,19 @@
     "115865": {
       "decision": "skip:title",
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Business Development Executive, MSE, GTS"
     },
     "115913": {
       "decision": "skip:title",
       "first_seen": "2026-11-23",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Research and Data Engagement Lead"
     },
     "116000": {
       "decision": "skip:title",
       "first_seen": "2026-12-03",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Lead Software Engineer"
     },
     "116004": {
@@ -412,7 +412,7 @@
     "116042": {
       "decision": "skip:title",
       "first_seen": "2026-12-05",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Client Success Operations Planner"
     },
     "116082": {
@@ -478,7 +478,7 @@
     "116137": {
       "decision": "skip:title",
       "first_seen": "2026-12-05",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Client Success Operations Manager"
     },
     "116151": {
@@ -490,7 +490,7 @@
     "116163": {
       "decision": "skip:title",
       "first_seen": "2026-11-26",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Marketing Associate"
     },
     "116186": {
@@ -514,19 +514,19 @@
     "116352": {
       "decision": "skip:title",
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Sr T&E Specialist"
     },
     "116368": {
       "decision": "skip:title",
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Principal Specialist, TPA"
     },
     "116441": {
       "decision": "skip:title",
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Specialist, Applications"
     },
     "116485": {
@@ -544,7 +544,7 @@
     "87913": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-08",
+      "last_seen": "2026-12-09",
       "title": "Business Development Executive"
     },
     "90412": {
