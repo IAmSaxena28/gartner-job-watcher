@@ -25,6 +25,12 @@
       "last_seen": "2026-12-09",
       "title": "Account Executive, LE EU"
     },
+    "108279": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "title": "Principal Engineer - Product & Platform (Backend Focus)"
+    },
     "109527": {
       "decision": "skip:title",
       "first_seen": "2026-11-26",
@@ -114,6 +120,12 @@
       "first_seen": "2026-11-16",
       "last_seen": "2026-12-09",
       "title": "Director - QA + ppl management"
+    },
+    "113515": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "title": "Operations Specialist -Microsoft Office ,Excel"
     },
     "113544": {
       "decision": "skip:title",
@@ -349,6 +361,18 @@
       "last_seen": "2026-12-09",
       "title": "Project Manager - Scrum Master | 2-4 years experience"
     },
+    "115764": {
+      "decision": "stretch",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "title": "Software Engineer -React JS and AWS"
+    },
+    "115798": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "title": "Principal Security Engineer- CIAM, Auth0, node.js, cloud"
+    },
     "115801": {
       "decision": "skip:title",
       "first_seen": "2026-11-26",
@@ -522,6 +546,12 @@
       "first_seen": "2026-12-01",
       "last_seen": "2026-12-09",
       "title": "Principal Specialist, TPA"
+    },
+    "116425": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "title": "Sr Auditor"
     },
     "116441": {
       "decision": "skip:title",
