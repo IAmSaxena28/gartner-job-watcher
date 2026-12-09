@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -418,7 +418,7 @@
     "116082": {
       "decision": "stretch",
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-09",
       "title": "Software Engineer (Workday- XML, XSLT, Custom Reports, EIB, Studio, PECI OR Picof reqd)"
     },
     "116109": {
