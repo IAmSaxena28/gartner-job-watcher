@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -46,7 +46,7 @@
     "110334": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-10",
       "title": "T&E Analyst"
     },
     "110470": {
