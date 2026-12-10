@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -558,6 +558,12 @@
       "first_seen": "2026-12-01",
       "last_seen": "2026-12-10",
       "title": "Specialist, Applications"
+    },
+    "116478": {
+      "decision": "match",
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "title": "Associate VC Systems Analyst"
     },
     "116485": {
       "decision": "match",
