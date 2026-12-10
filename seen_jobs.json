@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -352,7 +352,7 @@
     "115736": {
       "decision": "skip:title",
       "first_seen": "2026-11-30",
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-10",
       "title": "Sr Compliance Specialist"
     },
     "115761": {
@@ -484,7 +484,7 @@
     "116121": {
       "decision": "match",
       "first_seen": "2026-11-22",
-      "last_seen": "2026-11-25",
+      "last_seen": "2026-12-10",
       "title": "Associate Data Analyst"
     },
     "116124": {
@@ -526,7 +526,7 @@
     "116236": {
       "decision": "match",
       "first_seen": "2026-12-02",
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-10",
       "title": "Associate Data Analyst"
     },
     "116351": {
