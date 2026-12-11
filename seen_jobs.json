@@ -271,6 +271,12 @@
       "last_seen": "2026-12-01",
       "title": "Director, UX Design"
     },
+    "115142": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "title": "Sr Software Engineer - Java"
+    },
     "115160": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
@@ -376,7 +382,7 @@
     "115764": {
       "decision": "stretch",
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-11",
       "title": "Software Engineer -React JS and AWS"
     },
     "115798": {
