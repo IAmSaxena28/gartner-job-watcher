@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -450,6 +450,12 @@
       "first_seen": "2026-11-19",
       "last_seen": "2026-12-03",
       "title": "Senior Account Executive"
+    },
+    "116006": {
+      "decision": "stretch",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "title": "Security Analyst - Risk management"
     },
     "116042": {
       "decision": "skip:title",
