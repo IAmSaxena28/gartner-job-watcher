@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -358,7 +358,7 @@
     "115730": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
-      "last_seen": "2026-12-03",
+      "last_seen": "2026-12-14",
       "title": "Product Ops Associate"
     },
     "115732": {
@@ -466,7 +466,7 @@
     "116082": {
       "decision": "stretch",
       "first_seen": "2026-12-01",
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-14",
       "title": "Software Engineer (Workday- XML, XSLT, Custom Reports, EIB, Studio, PECI OR Picof reqd)"
     },
     "116109": {
