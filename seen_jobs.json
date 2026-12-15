@@ -259,6 +259,12 @@
       "last_seen": "2026-12-01",
       "title": "Manager, TPA"
     },
+    "115073": {
+      "decision": "skip:experience(3–5 yrs)",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "title": "UX Designer"
+    },
     "115079": {
       "decision": "match",
       "first_seen": "2026-12-08",
@@ -600,6 +606,12 @@
       "first_seen": "2026-12-01",
       "last_seen": "2026-12-15",
       "title": "Specialist, Applications"
+    },
+    "116465": {
+      "decision": "stretch",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "title": "Software Engineer (2-4 yrs in ReactJS/NextJS & Java- full stack role)"
     },
     "116478": {
       "decision": "match",
