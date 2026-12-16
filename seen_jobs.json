@@ -235,6 +235,12 @@
       "last_seen": "2026-12-16",
       "title": "Director Analyst - Semiconductor Foundry and Advanced Packaging"
     },
+    "114360": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "title": "Sr Software Engineer - Agentic AI"
+    },
     "114655": {
       "decision": "skip:title",
       "first_seen": "2026-11-16",
@@ -612,6 +618,12 @@
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-16",
       "title": "Software Engineer (2-4 yrs in ReactJS/NextJS & Java- full stack role)"
+    },
+    "116466": {
+      "decision": "stretch",
+      "first_seen": "2026-12-16",
+      "last_seen": "2026-12-16",
+      "title": "Software Engineer - Java"
     },
     "116478": {
       "decision": "match",
