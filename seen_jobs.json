@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -292,7 +292,7 @@
     "115139": {
       "decision": "skip:title",
       "first_seen": "2026-11-25",
-      "last_seen": "2026-12-01",
+      "last_seen": "2026-12-16",
       "title": "Director, UX Design"
     },
     "115142": {
