@@ -643,6 +643,18 @@
       "last_seen": "2026-12-17",
       "title": "Business Development Executive"
     },
+    "116567": {
+      "decision": "match",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "title": "Associate Business Analyst-  Client Insights, CSO"
+    },
+    "116829": {
+      "decision": "skip:title",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "title": "Business Development Executive, LE/GE, GTS"
+    },
     "116934": {
       "decision": "skip:title",
       "first_seen": "2026-12-16",
