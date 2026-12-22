@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -652,7 +652,7 @@
     "116466": {
       "decision": "stretch",
       "first_seen": "2026-12-16",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-22",
       "title": "Software Engineer - Java"
     },
     "116478": {
