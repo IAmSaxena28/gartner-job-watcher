@@ -35,29 +35,50 @@ class Readers(unittest.TestCase):
         self.assertEqual(FIDELITY._job(FIL_ROW).location, "FIL Bengaluru Office")
         self.assertEqual(GARTNER._job(GARTNER_ROW).id, "116121")
 
-    def workday(self, intern):
-        calls = []
+    def workday(self, total=45, interns=0, block_after=None, cache=None, checks=1):
+        """Pretend Workday with `total` India jobs. Every request after `block_after` meets a human check."""
+        calls, cache = [], {} if cache is None else cache
+
+        def row(i):
+            return {"title": f"Job {i}", "externalPath": f"/job/Gurgaon/Job_{i}", "locationsText": "Gurgaon", "bulletFields": [str(i)]}
 
         def fake(url, payload=None, gap=0):
-            calls.append(payload["appliedFacets"])
-            rows = [GARTNER_ROW] if "workerSubType" in payload["appliedFacets"] or not payload["offset"] else []
-            return json.dumps({"total": 1, "facets": facets(intern), "jobPostings": rows})
-        cache = {}
-        with mock.patch.object(sites, "fetch", fake):
-            first = GARTNER.list_jobs(cache)
-            n = len(calls)
-            GARTNER.list_jobs(cache)
-        return first, calls, n
+            if block_after is not None and len(calls) >= block_after:
+                raise sites.HumanCheck("human check")
+            f, off = payload["appliedFacets"], payload["offset"]
+            calls.append((f, off))
+            ids = range(total - interns, total) if "workerSubType" in f else range(total)     # interns are the oldest jobs
+            fs = facets(interns > 0)
+            fs[1]["values"][-1]["count"] = interns
+            return json.dumps({"total": len(ids), "facets": fs, "jobPostings": [row(i) for i in ids[off:off + 20]]})
+        with mock.patch.object(sites, "fetch", fake), mock.patch("builtins.print"):
+            for _ in range(checks):
+                jobs = GARTNER.list_jobs(cache)
+        return jobs, calls, cache
 
-    def test_workday_without_intern_filter_is_fine(self):
-        jobs, calls, n = self.workday(False)
-        self.assertEqual((jobs[0].job_type, jobs[0].in_area, n, len(calls)), ("", True, 2, 3))   # 2nd check = 1 request
-        self.assertEqual(calls[1], {"locations": ["ggn"]})
+    def test_workday_daily_full_read_then_one_request(self):
+        jobs, _, cache = self.workday()
+        self.assertEqual((len(jobs), cache["complete"], jobs[0].in_area, cache["area"]), (45, True, True, {"locations": ["ggn"]}))
+        jobs, calls, cache = self.workday(cache=cache)
+        self.assertEqual((len(jobs), len(calls), cache["complete"]), (20, 1, False))
 
-    def test_workday_with_intern_filter(self):
-        jobs, calls, _ = self.workday(True)
-        self.assertEqual(jobs[0].job_type, "Intern")
-        self.assertIn({"locations": ["ggn"], "workerSubType": ["int"]}, calls)
+    def test_workday_no_intern_filter_is_fine(self):
+        self.assertEqual({j.job_type for j in self.workday()[0]}, {""})
+
+    def test_workday_old_intern_job_is_found_from_page_one(self):
+        _, _, cache = self.workday()
+        jobs, calls, cache = self.workday(interns=1, cache=cache)
+        self.assertEqual(([j.id for j in jobs if j.job_type], len(calls)), (["44"], 2))
+        jobs, calls, _ = self.workday(interns=1, cache=cache)                                  # already known: one request again
+        self.assertEqual(([j.id for j in jobs if j.job_type], len(calls)), (["44"], 1))
+
+    def test_workday_block_halfway_keeps_what_was_read(self):
+        jobs, _, cache = self.workday(block_after=2)
+        self.assertEqual((len(jobs), cache["complete"], "full_day" in cache), (20, False, False))
+        jobs, _, cache = self.workday(cache=cache)                                             # next hour finishes the job
+        self.assertEqual((len(jobs), cache["complete"], "full_day" in cache), (45, True, True))
+        with self.assertRaises(sites.HumanCheck):
+            self.workday(block_after=0, cache=cache)
 
     def test_early_careers_list(self):
         link = '<a class="subject" href="https://fidelityinternational.tal.net/x/opp/{0}-A/en-GB">\n {1} </a>'
@@ -228,6 +249,19 @@ class Behaviour(unittest.TestCase):
         self.broken.clear()
         self.trigger(60 * 24)
         self.assertEqual(sum("Software Intern" in s for s in self.subjects()), 1)
+
+    def test_partial_list_does_not_mean_gone(self):
+        self.jobs["gartner"] = [self.intern()]
+        self.trigger()
+        self.jobs["gartner"] = []
+        self.runtime["sites"]["gartner"]["cache"]["complete"] = False
+        self.trigger(60)
+        self.assertNotIn("gone_since", json.loads(self.file.read_text())["jobs"]["gartner:1"])
+
+    def test_checkin_says_if_the_timer_stopped(self):
+        for _ in range(8):
+            self.trigger(60 * 6)
+        self.assertTrue(any("cron-job.org may have stopped" in r for s, r in self.sent if "check-in" in s))
 
     def test_reopened(self):
         self.jobs["gartner"] = [self.intern()]

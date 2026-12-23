@@ -66,7 +66,7 @@ cron-job.org starts the workflow every 15 minutes. The code ends early unless a 
 
 | Site | Checked | Requests per check |
 |---|---|---|
-| Workday sites | about once an hour | 2 or 3, ten seconds apart |
+| Workday sites | about once an hour | usually 1. Once a day it reads everything, ten seconds apart |
 | tal.net sites | 4 times a day (`robots.txt` asks for 10 seconds between requests) | 1, plus 1 for each new vacancy |
 
 **Why it is this gentle:** the old version failed about 1 run in 4. Every failure checked was HTTP 429 from Workday,

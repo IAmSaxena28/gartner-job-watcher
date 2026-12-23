@@ -107,6 +107,11 @@ def checkin(sites: list, state: dict, runtime: dict, cfg: dict, t: datetime) -> 
         lines += ["", f"<b>Open in {e(place)}, non-tech: {len(groups['checkin'])}</b>"] + groups["checkin"][:25]
     unclear += groups["unclear"][:25]
     lines += ["", "<b>Not sure, please look</b>"] + unclear if unclear else ["", "Nothing unclear."]
+    checks = [len(runtime.get("sites", {}).get(s.id, {}).get("history", [])) for s in sites if s.checks["every_minutes"] <= 60]
+    since = runtime.get("since")
+    if checks and max(checks) < 12 and since and datetime.fromisoformat(since) < t - timedelta(hours=24):
+        lines += ["", f"⏰ <b>Only {max(checks)} checks in the last day (normally about 24).</b> cron-job.org may have stopped: "
+                  "log in there and look at the job, or ask Claude."]
     for r in cfg.get("reminders", []):
         days = (datetime.fromisoformat(r["date"]).date() - t.date()).days
         if days <= 21:

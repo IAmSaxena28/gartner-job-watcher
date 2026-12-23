@@ -108,6 +108,7 @@ def as_json(body: str) -> dict | list:
 class Site:
     kind = ""
     defaults: dict = {}                      # overrides for config "checks", per kind of site
+    listed: int | None = None                # how many jobs the site says it has, if it says
     open_every_job = False                   # True: the list has no location, so each new page is opened once
     job_alert_steps = ("Open the link, sign in or register, and look for \"Job Alerts\" in your account menu. "
                        "Not every company switches this on.")
@@ -205,26 +206,61 @@ class Workday(Site):
                    location=p.get("locationsText") or (fields[0] if len(fields) > 1 and fields[0].split()[0] != job_id else ""),
                    **extra)
 
+    def _find_area(self, cache: dict) -> dict:
+        everything = self._page({})
+        if not everything.get("total") or not everything.get("facets"):
+            raise SiteError("the site returned no jobs at all; its layout may have changed")
+        area = self._area_filter(everything)
+        cache.pop("note", None)
+        if not area:                                         # possible, but worth a look: say so in the check-in
+            cache["note"] = f"the site lists no {self.company['location_name']} offices at all right now"
+        cache["area"] = area
+        return area
+
     def list_jobs(self, cache: dict) -> list[Job]:
-        # The India filter ids are looked up once a day, so a normal check is 2-3 requests in total.
+        """Most hours this is ONE request: every extra one is another chance to be shown a human check.
+        That one reply has the newest 20 jobs and, in its filters, the number of "Intern" jobs in the whole area.
+        Once a day the rest is read too: the older pages, and whether there is a new office."""
         today = time.strftime("%Y-%m-%d", time.gmtime())
-        area = cache.get("area") if cache.get("area_day") == today else None
+        cache["complete"] = False                            # True only when we saw every job in the area
+        area = cache.get("area")
         data = self._page(area) if area else None
         if not data or not data.get("total"):
-            everything = self._page({})
-            if not everything.get("total") or not everything.get("facets"):
-                raise SiteError("the site returned no jobs at all; its layout may have changed")
-            area = self._area_filter(everything)
-            if not area:                                     # possible, but worth a look: say so in the check-in
-                cache["note"] = f"the site lists no {self.company['location_name']} offices at all right now"
+            area = self._find_area(cache)
+            if not area:
+                cache["complete"] = True
                 return []
-            cache.update(area=area, area_day=today)
             data = self._page(area)
-        cache.pop("note", None)
-        rows = self._all(area, data)
+        rows, total = list(data.get("jobPostings", [])), data.get("total", 0)
+        self.listed = total
+
         type_filter = self._type_filter(data)
-        typed = {r["externalPath"] for r in self._all({**area, **type_filter})} if type_filter else set()
-        return [self._job(r, in_area=True, job_type="Intern" if r["externalPath"] in typed else "") for r in rows]
+        count = sum(v.get("count", 0) for f in data.get("facets", []) if f.get("facetParameter") == "workerSubType"
+                    for v in f.get("values", []) if v["id"] in type_filter.get("workerSubType", []))
+        known = cache.get("typed", {})
+        if not type_filter:
+            cache.pop("typed", None)
+            typed = []
+        elif known.get("day") == today and known.get("count") == count:
+            typed = known["rows"]
+        else:
+            typed = self._all({**area, **type_filter})
+            cache["typed"] = {"day": today, "count": count, "rows": typed}
+
+        if len(rows) >= total:
+            cache["complete"] = True
+        if cache.get("full_day") != today:
+            try:
+                if not cache["complete"]:
+                    rows = self._all(area, data)
+                    cache["complete"] = True
+                self._find_area(cache)                       # used from the next check on
+                cache["full_day"] = today
+            except SiteError as e:                           # we already have what matters; try the rest next time
+                print(f"  {self.name}: read the newest {len(rows)} of {total}; the daily full read will be tried again ({e})")
+        intern = {r["externalPath"] for r in typed}
+        merged = {r["externalPath"]: r for r in typed + rows}
+        return [self._job(r, in_area=True, job_type="Intern" if p in intern else "") for p, r in merged.items()]
 
     def open_job(self, job: Job) -> None:
         info = as_json(self.get(self.api + job.ref)).get("jobPostingInfo") or {}

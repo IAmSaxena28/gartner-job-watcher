@@ -237,14 +237,16 @@ class Watcher:
     # -- one site
 
     def check(self, site: Site) -> None:
-        jobs = site.list_jobs(self.rt(site).setdefault("cache", {}))
-        self.rt(site)["listed"] = len(jobs)
-        print(f"{site.name}: read {len(jobs)} posting(s)")
-        listed = {j.id for j in jobs}
-        self.mark_presence(site, listed)
-        unopened = self.rt(site).get("unopened", {})
-        for gone in [i for i in unopened if i not in listed]:
-            del unopened[gone]
+        cache = self.rt(site).setdefault("cache", {})
+        jobs = site.list_jobs(cache)
+        more = f" (the newest of {site.listed})" if not cache.get("complete", True) else ""
+        print(f"{site.name}: read {len(jobs)} posting(s){more}")
+        if cache.get("complete", True):                # a job missing from a partial list is not gone
+            listed = {j.id for j in jobs}
+            self.mark_presence(site, listed)
+            unopened = self.rt(site).get("unopened", {})
+            for gone in [i for i in unopened if i not in listed]:
+                del unopened[gone]
         for job in jobs:
             self.handle(site, job)
 
@@ -307,6 +309,7 @@ class Watcher:
         if not due and not checkin:
             print("Nothing is due yet. (Extra triggers are fine: each site is only checked when it is time.)")
             return
+        self.runtime.setdefault("since", stamp(now()))
         for site in due:
             error: Exception | None = None
             try:
