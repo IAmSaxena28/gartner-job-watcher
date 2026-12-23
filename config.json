@@ -1,41 +1,75 @@
 {
-  "site": {
-    "base": "https://gartner.wd5.myworkdayjobs.com",
-    "tenant": "gartner",
-    "board": "EXT"
+  "profile": {
+    "intro": "I'm a 3rd-year B.Tech Computer Science student graduating in 2028, looking for an internship, and I think I'd be a strong fit.",
+    "graduation_year": 2028
   },
-
-  "profile_intro": "I'm a 3rd-year B.Tech Computer Science student, open to both internships and full-time roles, and I think I'd be a strong fit.",
-  "referral_template": "Hi! Gartner just posted \"{title}\" (Req ID {req}, {location}). {intro} Would you be able to refer me? {url}",
-
-  "country": "India",
-  "india_location_words": ["India", "Gurgaon", "Gurugram", "Bangalore", "Bengaluru", "Chennai", "Mumbai", "Hyderabad", "Pune", "Noida", "Delhi", "Kolkata"],
-
-  "tech_job_families": ["Technology", "Data Analytics"],
-
-  "title_include": [
-    "software", "engineer", "engineering", "developer", "sde", "programmer",
-    "full stack", "fullstack", "frontend", "front end", "front-end", "backend", "back end", "back-end",
-    "data", "machine learning", "ml", "ai", "genai", "python", "java", "react", "node",
-    "cloud", "devops", "sre", "qa", "quality", "test", "testing", "automation", "platform", "security", "technology", "tech",
-    "systems analyst", "it analyst", "technology analyst", "technical analyst", "business analyst", "bi analyst",
-    "technical support", "it support", "support specialist", "technical specialist", "it specialist",
-    "technology consultant", "technical consultant",
-    "member of technical staff", "mts", "graduate engineer trainee", "trainee"
+  "defaults": {
+    "watch": ["internship"],
+    "non_tech": "checkin",
+    "check_maybe_titles": false,
+    "contact": "stranger",
+    "location_name": "India",
+    "location_words": ["india", "gurgaon", "gurugram", "bangalore", "bengaluru", "chennai", "mumbai", "hyderabad", "pune", "noida", "delhi", "kolkata", "ahmedabad", "kochi", "jaipur", "coimbatore", "thiruvananthapuram", "trivandrum", "indore"]
+  },
+  "companies": [
+    {
+      "name": "Gartner",
+      "sites": [
+        {
+          "id": "gartner",
+          "name": "Gartner",
+          "url": "https://gartner.wd5.myworkdayjobs.com/EXT"
+        }
+      ]
+    },
+    {
+      "name": "Fidelity International",
+      "contact": "friend",
+      "non_tech": "alert",
+      "check_maybe_titles": true,
+      "before_applying": "Don't apply yet. Ask your contact first.",
+      "sites": [
+        {
+          "id": "fidelity",
+          "name": "Fidelity International main site",
+          "url": "https://fil.wd3.myworkdayjobs.com/001"
+        },
+        {
+          "id": "fidelity-early-careers",
+          "name": "Fidelity International early careers",
+          "url": "https://fidelityinternational.tal.net/vx/lang-en-GB/mobile-0/brand-5/candidate/jobboard/vacancy/1/adv/"
+        }
+      ]
+    }
   ],
-
-  "title_exclude": [
-    "senior", "sr", "sr.", "lead", "principal", "staff engineer", "staff software", "director", "manager", "head",
-    "architect", "vp", "mvp", "chief", "partner", "executive"
-  ],
-
-  "entry_level_words": ["intern", "internship", "graduate", "trainee", "fresher", "entry level", "entry-level", "associate", "junior", "jr", "campus", "apprentice"],
-
-  "max_years": 1,
-  "stretch_years": 2,
-  "stretch_max_upper": 4,
-
+  "roles": {
+    "internship": {
+      "label": "INTERNSHIP",
+      "is_internship": true,
+      "job_types": ["intern", "interns", "internship"],
+      "title_words": ["intern", "interns", "internship", "internships"],
+      "maybe_title_words": ["trainee", "trainees", "apprentice", "apprenticeship", "summer programme", "summer program"]
+    }
+  },
+  "referral_messages": {
+    "stranger": "Hi! I hope you're doing well. {company} has an opening for \"{title}\" (Job ID {id}). {intro} If you're comfortable with it, would you be able to refer me? I completely understand if not. Here's the link: {url} Thank you for your time!",
+    "friend": "Hi! The role I was hoping for just opened at {company}: \"{title}\" (Job ID {id}). {intro} Could you please refer me for it, like you'd offered? Here's the link: {url} I haven't applied yet, so tell me if I should do anything first. Thank you so much!"
+  },
+  "tech_title_words": ["software", "engineer", "engineers", "engineering", "developer", "developers", "development engineer", "sde", "swe", "programmer", "full stack", "fullstack", "frontend", "front end", "backend", "back end", "data", "database", "analytics", "machine learning", "ml", "ai", "genai", "artificial intelligence", "python", "java", "javascript", "react", "node", "web", "mobile", "cloud", "devops", "sre", "qa", "quality", "test", "testing", "automation", "platform", "security", "cyber", "cybersecurity", "infrastructure", "network", "systems", "technology", "technologies", "technical", "tech", "it", "digital", "business analyst", "bi", "mts", "computer science"],
+  "non_tech_title_words": ["hr", "human resources", "talent", "recruiting", "recruitment", "sales", "marketing", "finance", "financial", "accounting", "legal", "compliance", "audit", "tax", "real estate", "business development", "client", "customer", "communications", "events", "content", "editorial", "operations", "procurement", "fixed income", "equity", "investment"],
+  "tech_description_words": ["computer science", "software", "programming", "coding", "python", "java", "javascript", "typescript", "sql", "c++", "machine learning", "cloud", "aws", "azure", "api", "apis", "git", "data structures", "algorithms"],
+  "checks": {
+    "every_minutes": 60,
+    "retry_after_failure_minutes": 30,
+    "alert_after_hours_down": 3,
+    "seconds_between_requests": 10
+  },
   "reopen_after_days": 3,
-
-  "heartbeat_hour_ist": 8
+  "checkin_hour_ist": 8,
+  "reminders": [
+    {
+      "date": "2027-11-17",
+      "text": "The cron-job.org key that starts this watcher expires on 2027-11-17. Make a new one (see README)."
+    }
+  ]
 }
