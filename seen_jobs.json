@@ -1,5 +1,5 @@
 {
-  "failures": 1,
+  "failures": 0,
   "jobs": {
     "100813": {
       "decision": "skip:title",
@@ -690,6 +690,12 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-23",
       "title": "Lead Salesforce Developer (Sales Cloud, Apex, LWC)"
+    },
+    "116795": {
+      "decision": "stretch",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "title": "Test Engineer (QA testing, Salescloud + Jmeter)"
     },
     "116829": {
       "decision": "skip:title",
