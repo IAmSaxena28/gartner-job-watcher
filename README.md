@@ -69,10 +69,12 @@ cron-job.org starts the workflow every 15 minutes. The code ends early unless a 
 | Workday sites | about once an hour | 2 or 3, ten seconds apart |
 | tal.net sites | 4 times a day (`robots.txt` asks for 10 seconds between requests) | 1, plus 1 for each new vacancy |
 
-**Why it is this gentle:** the old version failed about 1 run in 4. Every failure was HTTP 429 from Workday, and the
-429 page is a Cloudflare "prove you are human" check, not a normal "slow down" reply. The old code made it worse by
-asking every 15 minutes, retrying 4 times in 30 seconds and pretending to be Chrome. The watcher now says what it
-is, stops at the first human check, and tries again 30 minutes later. It never tries to get past one.
+**Why it is this gentle:** the old version failed about 1 run in 4. Every failure checked was HTTP 429 from Workday,
+and that 429 page is a Cloudflare "prove you are human" check, not a normal "slow down" reply. It appears at random:
+a run was equally likely to fail after a good run or a bad one. The old code then retried 4 times in 30 seconds, which
+never helped, and sent a ❌ and a commit every time. The watcher now says what it is, stops at the first human check,
+and tries again 30 minutes later. Expect some failed checks every day; they are normal and silent. It never tries to
+get past a human check.
 
 If a site keeps showing the check, the ❌ message and the daily check-in give you its link and the steps to switch on
 the site's own job alerts.

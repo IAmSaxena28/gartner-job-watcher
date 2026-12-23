@@ -184,9 +184,10 @@ class Workday(Site):
         """City filters beat the country filter: they also catch jobs where India is the second location."""
         options = self._options(data)
         for param in ("locations", "locationCountry"):
-            ids = [i for p, text, i in options if p == param and self.area.search(text)]
-            if ids:
-                return {param: ids}
+            found = {i: text for p, text, i in options if p == param and self.area.search(text)}
+            if found:
+                print(f"  {self.name}: {self.company['location_name']} means {', '.join(sorted(set(found.values())))}")
+                return {param: list(found)}
         return {}
 
     def _type_filter(self, data: dict) -> dict:
