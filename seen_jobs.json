@@ -788,6 +788,8 @@
     }
   },
   "last_checkin": "2026-12-25",
-  "outages": {},
+  "outages": {
+    "fidelity": "2026-12-25T10:30:42+00:00"
+  },
   "version": 2
 }
