@@ -788,8 +788,6 @@
     }
   },
   "last_checkin": "2026-12-31",
-  "outages": {
-    "gartner": "2026-12-31T10:30:43+00:00"
-  },
+  "outages": {},
   "version": 2
 }
