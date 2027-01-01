@@ -790,6 +790,8 @@
     }
   },
   "last_checkin": "2027-01-01",
-  "outages": {},
+  "outages": {
+    "fidelity": "2027-01-01T03:15:44+00:00"
+  },
   "version": 2
 }
